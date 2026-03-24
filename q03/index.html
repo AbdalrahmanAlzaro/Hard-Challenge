@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q03 — Maximum Profit</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <div class="container">
+
+    <a href="../index.html" class="back-link">← Back to All Questions</a>
+
+    <div class="question-header">
+      <span class="num">Q03</span>
+      <h1>Maximum Profit</h1>
+      <span class="tag">loop · min tracking</span>
+    </div>
+
+    <div class="section-label"><span class="icon">📄</span> Source Code</div>
+    <pre><code>function maxProfit(prices) {
+  let cheapestSoFar = prices[0];
+  let bestProfit = 0;
+
+  for (let i = 1; i &lt; prices.length; i++) {
+    const todayPrice = prices[i];
+
+    const profitIfISellToday = todayPrice - cheapestSoFar;
+
+    if (profitIfISellToday &gt; bestProfit) {
+      bestProfit = profitIfISellToday;
+    }
+
+    if (todayPrice &lt; cheapestSoFar) {
+      cheapestSoFar = todayPrice;
+    }
+  }
+
+  return bestProfit;
+}
+
+
+const prices1 = [7, 1, 5, 3, 6, 4];
+console.log(&quot;prices: [7, 1, 5, 3, 6, 4]&quot;);
+console.log(&quot;max profit: &quot; + maxProfit(prices1));
+console.log(&quot;(buy at 1, sell at 6 = 5)&quot;);
+
+console.log(&quot;---&quot;);
+
+const prices2 = [7, 6, 4, 3, 1];
+console.log(&quot;prices: [7, 6, 4, 3, 1]&quot;);
+console.log(&quot;max profit: &quot; + maxProfit(prices2));
+console.log(&quot;(prices only go down, no profit)&quot;);
+
+console.log(&quot;---&quot;);
+
+const prices3 = [2, 4, 1, 7, 5, 3, 6];
+console.log(&quot;prices: [2, 4, 1, 7, 5, 3, 6]&quot;);
+console.log(&quot;max profit: &quot; + maxProfit(prices3));
+console.log(&quot;(buy at 1, sell at 7 = 6)&quot;);</code></pre>
+
+    <div class="section-label"><span class="icon">▶️</span> Output</div>
+    <div class="output-box" id="output"></div>
+
+  </div>
+
+  <script>
+(function() {
+  var output = document.getElementById("output");
+  var originalLog = console.log;
+
+  console.log = function() {
+    var args = [];
+    for (var k = 0; k < arguments.length; k++) {
+      var val = arguments[k];
+      if (typeof val === "object" && val !== null) {
+        args.push(JSON.stringify(val));
+      } else {
+        args.push(String(val));
+      }
+    }
+    var line = document.createElement("div");
+    line.className = "line";
+    line.textContent = args.join(" ");
+    output.appendChild(line);
+    originalLog.apply(console, arguments);
+  };
+
+  function maxProfit(prices) {
+  let cheapestSoFar = prices[0];
+  let bestProfit = 0;
+
+  for (let i = 1; i < prices.length; i++) {
+    const todayPrice = prices[i];
+
+    const profitIfISellToday = todayPrice - cheapestSoFar;
+
+    if (profitIfISellToday > bestProfit) {
+      bestProfit = profitIfISellToday;
+    }
+
+    if (todayPrice < cheapestSoFar) {
+      cheapestSoFar = todayPrice;
+    }
+  }
+
+  return bestProfit;
+}
+
+
+const prices1 = [7, 1, 5, 3, 6, 4];
+console.log("prices: [7, 1, 5, 3, 6, 4]");
+console.log("max profit: " + maxProfit(prices1));
+console.log("(buy at 1, sell at 6 = 5)");
+
+console.log("---");
+
+const prices2 = [7, 6, 4, 3, 1];
+console.log("prices: [7, 6, 4, 3, 1]");
+console.log("max profit: " + maxProfit(prices2));
+console.log("(prices only go down, no profit)");
+
+console.log("---");
+
+const prices3 = [2, 4, 1, 7, 5, 3, 6];
+console.log("prices: [2, 4, 1, 7, 5, 3, 6]");
+console.log("max profit: " + maxProfit(prices3));
+console.log("(buy at 1, sell at 7 = 6)");
+
+  console.log = originalLog;
+})();
+  </script>
+</body>
+</html>

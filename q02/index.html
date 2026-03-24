@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q02 — Subarray with Given Sum</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <div class="container">
+
+    <a href="../index.html" class="back-link">← Back to All Questions</a>
+
+    <div class="question-header">
+      <span class="num">Q02</span>
+      <h1>Subarray with Given Sum</h1>
+      <span class="tag">nested loops · sum tracking</span>
+    </div>
+
+    <div class="section-label"><span class="icon">📄</span> Source Code</div>
+    <pre><code>function findSubarrayWithSum(arr, target) {
+  for (let start = 0; start &lt; arr.length; start++) {
+    let currentSum = 0;
+
+    for (let end = start; end &lt; arr.length; end++) {
+      currentSum = currentSum + arr[end];
+
+      if (currentSum === target) {
+        return { start: start, end: end };
+      }
+
+      if (currentSum &gt; target) {
+        break;
+      }
+    }
+  }
+
+  return -1;
+}
+
+
+const arr1 = [1, 4, 20, 3, 10, 5];
+const result1 = findSubarrayWithSum(arr1, 33);
+
+if (result1 === -1) {
+  console.log(&quot;Not found&quot;);
+} else {
+  console.log(&quot;start = &quot; + result1.start);
+  console.log(&quot;end = &quot; + result1.end);
+
+  let subarray = &quot;&quot;;
+  for (let i = result1.start; i &lt;= result1.end; i++) {
+    if (i &gt; result1.start) {
+      subarray = subarray + &quot;, &quot;;
+    }
+    subarray = subarray + arr1[i];
+  }
+  console.log(&quot;subarray: [&quot; + subarray + &quot;]&quot;);
+
+  let checkSum = 0;
+  for (let j = result1.start; j &lt;= result1.end; j++) {
+    checkSum = checkSum + arr1[j];
+  }
+  console.log(&quot;sum check: &quot; + checkSum);
+}
+
+console.log(&quot;---&quot;);
+
+const arr2 = [1, 2, 3, 7, 5];
+const result2 = findSubarrayWithSum(arr2, 12);
+
+if (result2 === -1) {
+  console.log(&quot;Not found&quot;);
+} else {
+  console.log(&quot;start = &quot; + result2.start);
+  console.log(&quot;end = &quot; + result2.end);
+}
+
+console.log(&quot;---&quot;);
+
+const arr3 = [1, 2, 3];
+const result3 = findSubarrayWithSum(arr3, 100);
+console.log(&quot;target=100 result: &quot; + result3);</code></pre>
+
+    <div class="section-label"><span class="icon">▶️</span> Output</div>
+    <div class="output-box" id="output"></div>
+
+  </div>
+
+  <script>
+(function() {
+  var output = document.getElementById("output");
+  var originalLog = console.log;
+
+  console.log = function() {
+    var args = [];
+    for (var k = 0; k < arguments.length; k++) {
+      var val = arguments[k];
+      if (typeof val === "object" && val !== null) {
+        args.push(JSON.stringify(val));
+      } else {
+        args.push(String(val));
+      }
+    }
+    var line = document.createElement("div");
+    line.className = "line";
+    line.textContent = args.join(" ");
+    output.appendChild(line);
+    originalLog.apply(console, arguments);
+  };
+
+  function findSubarrayWithSum(arr, target) {
+  for (let start = 0; start < arr.length; start++) {
+    let currentSum = 0;
+
+    for (let end = start; end < arr.length; end++) {
+      currentSum = currentSum + arr[end];
+
+      if (currentSum === target) {
+        return { start: start, end: end };
+      }
+
+      if (currentSum > target) {
+        break;
+      }
+    }
+  }
+
+  return -1;
+}
+
+
+const arr1 = [1, 4, 20, 3, 10, 5];
+const result1 = findSubarrayWithSum(arr1, 33);
+
+if (result1 === -1) {
+  console.log("Not found");
+} else {
+  console.log("start = " + result1.start);
+  console.log("end = " + result1.end);
+
+  let subarray = "";
+  for (let i = result1.start; i <= result1.end; i++) {
+    if (i > result1.start) {
+      subarray = subarray + ", ";
+    }
+    subarray = subarray + arr1[i];
+  }
+  console.log("subarray: [" + subarray + "]");
+
+  let checkSum = 0;
+  for (let j = result1.start; j <= result1.end; j++) {
+    checkSum = checkSum + arr1[j];
+  }
+  console.log("sum check: " + checkSum);
+}
+
+console.log("---");
+
+const arr2 = [1, 2, 3, 7, 5];
+const result2 = findSubarrayWithSum(arr2, 12);
+
+if (result2 === -1) {
+  console.log("Not found");
+} else {
+  console.log("start = " + result2.start);
+  console.log("end = " + result2.end);
+}
+
+console.log("---");
+
+const arr3 = [1, 2, 3];
+const result3 = findSubarrayWithSum(arr3, 100);
+console.log("target=100 result: " + result3);
+
+  console.log = originalLog;
+})();
+  </script>
+</body>
+</html>

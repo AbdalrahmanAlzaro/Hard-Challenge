@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q04 — Longest Unique Subarray</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <div class="container">
+
+    <a href="../index.html" class="back-link">← Back to All Questions</a>
+
+    <div class="question-header">
+      <span class="num">Q04</span>
+      <h1>Longest Unique Subarray</h1>
+      <span class="tag">nested loops · duplicate check</span>
+    </div>
+
+    <div class="section-label"><span class="icon">📄</span> Source Code</div>
+    <pre><code>function hasDuplicate(arr, from, to) {
+  for (let i = from; i &lt;= to; i++) {
+    for (let j = i + 1; j &lt;= to; j++) {
+      if (arr[i] === arr[j]) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+function longestUniqueSubarray(arr) {
+  let bestStart = 0;
+  let bestEnd = 0;
+  let bestLength = 0;
+
+  for (let start = 0; start &lt; arr.length; start++) {
+    for (let end = start; end &lt; arr.length; end++) {
+
+      if (hasDuplicate(arr, start, end)) {
+        break;
+      }
+
+      const currentLength = end - start + 1;
+
+      if (currentLength &gt; bestLength) {
+        bestLength = currentLength;
+        bestStart = start;
+        bestEnd = end;
+      }
+    }
+  }
+
+  const result = [];
+  for (let k = bestStart; k &lt;= bestEnd; k++) {
+    result[result.length] = arr[k];
+  }
+
+  return result;
+}
+
+
+const arr1 = [1, 2, 3, 1, 2, 3, 4, 5];
+const result1 = longestUniqueSubarray(arr1);
+
+let output1 = &quot;[&quot;;
+for (let i = 0; i &lt; result1.length; i++) {
+  if (i &gt; 0) output1 = output1 + &quot;, &quot;;
+  output1 = output1 + result1[i];
+}
+output1 = output1 + &quot;]&quot;;
+
+console.log(&quot;input: [1, 2, 3, 1, 2, 3, 4, 5]&quot;);
+console.log(&quot;longest unique: &quot; + output1);
+console.log(&quot;length: &quot; + result1.length);
+
+console.log(&quot;---&quot;);
+
+const arr2 = [4, 4, 4, 4];
+const result2 = longestUniqueSubarray(arr2);
+
+let output2 = &quot;[&quot;;
+for (let j = 0; j &lt; result2.length; j++) {
+  if (j &gt; 0) output2 = output2 + &quot;, &quot;;
+  output2 = output2 + result2[j];
+}
+output2 = output2 + &quot;]&quot;;
+
+console.log(&quot;input: [4, 4, 4, 4]&quot;);
+console.log(&quot;longest unique: &quot; + output2);
+console.log(&quot;length: &quot; + result2.length);
+
+console.log(&quot;---&quot;);
+
+const arr3 = [5, 1, 3, 5, 2, 3, 4, 1];
+const result3 = longestUniqueSubarray(arr3);
+
+let output3 = &quot;[&quot;;
+for (let m = 0; m &lt; result3.length; m++) {
+  if (m &gt; 0) output3 = output3 + &quot;, &quot;;
+  output3 = output3 + result3[m];
+}
+output3 = output3 + &quot;]&quot;;
+
+console.log(&quot;input: [5, 1, 3, 5, 2, 3, 4, 1]&quot;);
+console.log(&quot;longest unique: &quot; + output3);
+console.log(&quot;length: &quot; + result3.length);</code></pre>
+
+    <div class="section-label"><span class="icon">▶️</span> Output</div>
+    <div class="output-box" id="output"></div>
+
+  </div>
+
+  <script>
+(function() {
+  var output = document.getElementById("output");
+  var originalLog = console.log;
+
+  console.log = function() {
+    var args = [];
+    for (var k = 0; k < arguments.length; k++) {
+      var val = arguments[k];
+      if (typeof val === "object" && val !== null) {
+        args.push(JSON.stringify(val));
+      } else {
+        args.push(String(val));
+      }
+    }
+    var line = document.createElement("div");
+    line.className = "line";
+    line.textContent = args.join(" ");
+    output.appendChild(line);
+    originalLog.apply(console, arguments);
+  };
+
+  function hasDuplicate(arr, from, to) {
+  for (let i = from; i <= to; i++) {
+    for (let j = i + 1; j <= to; j++) {
+      if (arr[i] === arr[j]) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+function longestUniqueSubarray(arr) {
+  let bestStart = 0;
+  let bestEnd = 0;
+  let bestLength = 0;
+
+  for (let start = 0; start < arr.length; start++) {
+    for (let end = start; end < arr.length; end++) {
+
+      if (hasDuplicate(arr, start, end)) {
+        break;
+      }
+
+      const currentLength = end - start + 1;
+
+      if (currentLength > bestLength) {
+        bestLength = currentLength;
+        bestStart = start;
+        bestEnd = end;
+      }
+    }
+  }
+
+  const result = [];
+  for (let k = bestStart; k <= bestEnd; k++) {
+    result[result.length] = arr[k];
+  }
+
+  return result;
+}
+
+
+const arr1 = [1, 2, 3, 1, 2, 3, 4, 5];
+const result1 = longestUniqueSubarray(arr1);
+
+let output1 = "[";
+for (let i = 0; i < result1.length; i++) {
+  if (i > 0) output1 = output1 + ", ";
+  output1 = output1 + result1[i];
+}
+output1 = output1 + "]";
+
+console.log("input: [1, 2, 3, 1, 2, 3, 4, 5]");
+console.log("longest unique: " + output1);
+console.log("length: " + result1.length);
+
+console.log("---");
+
+const arr2 = [4, 4, 4, 4];
+const result2 = longestUniqueSubarray(arr2);
+
+let output2 = "[";
+for (let j = 0; j < result2.length; j++) {
+  if (j > 0) output2 = output2 + ", ";
+  output2 = output2 + result2[j];
+}
+output2 = output2 + "]";
+
+console.log("input: [4, 4, 4, 4]");
+console.log("longest unique: " + output2);
+console.log("length: " + result2.length);
+
+console.log("---");
+
+const arr3 = [5, 1, 3, 5, 2, 3, 4, 1];
+const result3 = longestUniqueSubarray(arr3);
+
+let output3 = "[";
+for (let m = 0; m < result3.length; m++) {
+  if (m > 0) output3 = output3 + ", ";
+  output3 = output3 + result3[m];
+}
+output3 = output3 + "]";
+
+console.log("input: [5, 1, 3, 5, 2, 3, 4, 1]");
+console.log("longest unique: " + output3);
+console.log("length: " + result3.length);
+
+  console.log = originalLog;
+})();
+  </script>
+</body>
+</html>
